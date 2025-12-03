@@ -1,0 +1,127 @@
+/* LandingPage.css */
+
+.landing-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* 전체 화면 */
+  overflow: hidden; /* 배경 장식이 넘치지 않게 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+}
+
+/* --- 1. 배경 장식 (떠다니는 박스 효과) --- */
+.background-decor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* 컨텐츠 뒤로 */
+  pointer-events: none; /* 클릭 방지 */
+  
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  opacity: 0.3; /* 은은하게 */
+}
+
+.decor-box {
+  width: 60px;
+  height: 60px;
+  background-color: var(--khaki);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: auto;
+  
+  /* 둥둥 떠다니는 애니메이션 */
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+/* 짝수 번째 박스는 색상 변경 */
+.decor-box:nth-child(even) {
+  background-color: var(--burgundy);
+  animation-duration: 4s; /* 속도 다르게 */
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 0.5; }
+  100% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+}
+
+/* --- 2. 메인 컨텐츠 영역 --- */
+.content-wrapper {
+  z-index: 10; /* 배경보다 위에 */
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8); /* 글자가 잘 보이게 반투명 배경 */
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px); /* 흐림 효과 */
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  border: 2px solid var(--burgundy);
+}
+
+.sub-title {
+  color: var(--khaki);
+  font-weight: bold;
+  font-size: 1rem;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.main-title {
+  color: var(--burgundy);
+  font-size: 2.5rem;
+  margin: 10px 0;
+  font-family: 'Georgia', serif; /* 좀 더 우아한 폰트 */
+}
+
+.description {
+  color: var(--text-color);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* --- 3. 카카오 로그인 버튼 스타일 --- */
+.kakao-login-btn {
+  background-color: #FEE500; /* 카카오 공식 컬러 */
+  color: #000000;            /* 텍스트 컬러 */
+  
+  width: 100%;
+  max-width: 300px;
+  height: 50px;
+  
+  border: none;
+  border-radius: 6px; /* 카카오 버튼은 둥근 모서리가 적음 */
+  
+  font-size: 1rem;
+  font-weight: 600; /* 굵은 글씨 */
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.kakao-login-btn:hover {
+  opacity: 0.9; /* 호버 시 약간 투명하게 */
+}
+
+.kakao-icon {
+  font-size: 1.2rem;
+  margin-top: 2px; /* 아이콘 위치 미세 조정 */
+}
