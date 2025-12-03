@@ -1,38 +1,270 @@
-.App {
+:root {
+  --bg-color: #fcfbf9;
+  --nav-bg: #ffffff;
+  --text-color: #333333;
+  --burgundy: #7b1113;
+  --khaki: #556b2f;
+  --gold: #d4af37;
+  --trunk: #4a3b32;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  font-family: 'Helvetica Neue', sans-serif;
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+/* --- 네비게이션 바 (기존 동일) --- */
+.navbar {
+  width: 100%;
+  height: 100px;
+  background-color: var(--nav-bg);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 4px solid var(--burgundy);
+}
+
+.nav-content { text-align: center; }
+.d-day-badge { font-size: 2rem; font-weight: 800; color: var(--burgundy); letter-spacing: 2px; }
+.today-date { font-size: 0.9rem; color: var(--khaki); margin-top: 5px; font-weight: 600; }
+
+/* --- 메인 그리드 (트리 크기 확대) --- */
+.calendar-grid {
+  width: 95%;
+  max-width: 900px;
+  margin: 50px auto 80px;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  
+  /* [수정 1] 박스 높이를 100px에서 160px로 넉넉하게 늘립니다. */
+  /* 메시지 길이에 따라 180px, 200px 등으로 더 늘려도 됩니다. */
+  grid-template-rows: repeat(7, 160px); 
+  
+  gap: 12px;
+  justify-content: center;
+}
+
+/* 기본 그리드 아이템 */
+.grid-item {
+  perspective: 1000px;
+  cursor: pointer;
+  position: relative;
+  grid-column-end: span 2; 
+  height: 100%;
+}
+
+/* --- 트리 모양 배치 (기존 동일) --- */
+/* [Row 7] 밑동 */
+.grid-item:nth-child(1) { grid-row: 7; grid-column-start: 5; }
+.grid-item:nth-child(2) { grid-row: 7; grid-column-start: 7; }
+.grid-item:nth-child(3) { grid-row: 7; grid-column-start: 9; }
+/* [Row 6] */
+.grid-item:nth-child(4) { grid-row: 6; grid-column-start: 2; }
+.grid-item:nth-child(5) { grid-row: 6; grid-column-start: 4; }
+.grid-item:nth-child(6) { grid-row: 6; grid-column-start: 6; }
+.grid-item:nth-child(7) { grid-row: 6; grid-column-start: 8; }
+.grid-item:nth-child(8) { grid-row: 6; grid-column-start: 10; }
+.grid-item:nth-child(9) { grid-row: 6; grid-column-start: 12; }
+/* [Row 5] */
+.grid-item:nth-child(10) { grid-row: 5; grid-column-start: 3; }
+.grid-item:nth-child(11) { grid-row: 5; grid-column-start: 5; }
+.grid-item:nth-child(12) { grid-row: 5; grid-column-start: 7; }
+.grid-item:nth-child(13) { grid-row: 5; grid-column-start: 9; }
+.grid-item:nth-child(14) { grid-row: 5; grid-column-start: 11; }
+/* [Row 4] */
+.grid-item:nth-child(15) { grid-row: 4; grid-column-start: 4; }
+.grid-item:nth-child(16) { grid-row: 4; grid-column-start: 6; }
+.grid-item:nth-child(17) { grid-row: 4; grid-column-start: 8; }
+.grid-item:nth-child(18) { grid-row: 4; grid-column-start: 10; }
+/* [Row 3] */
+.grid-item:nth-child(19) { grid-row: 3; grid-column-start: 5; }
+.grid-item:nth-child(20) { grid-row: 3; grid-column-start: 7; }
+.grid-item:nth-child(21) { grid-row: 3; grid-column-start: 9; }
+/* [Row 2] */
+.grid-item:nth-child(22) { grid-row: 2; grid-column-start: 6; }
+.grid-item:nth-child(23) { grid-row: 2; grid-column-start: 8; }
+/* [Row 1] 별 */
+.grid-item:nth-child(24) { 
+  grid-row: 1; grid-column-start: 7; z-index: 10; transform: none;
+}
+
+
+/* --- 카드 디자인 및 애니메이션 --- */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+.grid-item.opened .card-inner { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* --- 앞면 디자인 (기존 동일) --- */
+.card-front {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* 기본 잎 */
+.grid-item .card-front { background-color: var(--khaki); color: white; border: 2px solid #6a8045; }
+.grid-item:nth-child(even) .card-front { background-color: #6a8045; border-color: var(--khaki); }
+
+/* 밑동 */
+.grid-item:nth-child(1) .card-front,
+.grid-item:nth-child(2) .card-front,
+.grid-item:nth-child(3) .card-front {
+  background-color: var(--trunk); color: #e0d5c1; border: 2px solid #3b2e26;
+}
+
+/* 별 */
+.grid-item:nth-child(24) .card-front {
+  background-color: var(--gold); color: white; border: none;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  font-size: 2rem;
+}
+
+/* App.css */
+.card-back {
+  color: white;
+  transform: rotateY(180deg);
+  padding: 15px; /* 내부 여백 */
+  
+  /* 텍스트 중앙 정렬을 위한 Flex 설정 (이미 되어있지만 확인) */
+  display: flex;
+  align-items: center;     /* 수직 중앙 정렬 */
+  justify-content: center; /* 수평 중앙 정렬 */
+  
   text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-break: keep-all;
+  
+  /* [핵심 수정] auto를 hidden으로 변경하여 스크롤 바를 완전히 제거 */
+  overflow: hidden;
+  
+  border: none;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* 뒷면 배경색: 앞면보다 조금 더 어둡고 채도가 낮은 색으로 개별 지정 */
+
+/* 기본 잎 뒷면 1 (어두운 카키) */
+.grid-item .card-back { background-color: #455b1f; }
+/* 기본 잎 뒷면 2 (어두운 올리브) */
+.grid-item:nth-child(even) .card-back { background-color: #5a7035; }
+
+/* 밑동 뒷면 (더 어두운 갈색) */
+.grid-item:nth-child(1) .card-back,
+.grid-item:nth-child(2) .card-back,
+.grid-item:nth-child(3) .card-back {
+  background-color: #3a2b22; 
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* 별 뒷면 (진한 황금색) */
+.grid-item:nth-child(24) .card-back {
+  background-color: #b48f17; color: white;
+}
+
+
+/* --- 모바일 반응형 --- */
+@media (max-width: 600px) {
+  .calendar-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto; /* 높이 자동 */
+    grid-auto-rows: 100px; /* 기본 높이 설정 */
+    gap: 8px;
+    margin-top: 30px;
   }
-}
+  
+  .grid-item:nth-child(n) {
+    grid-row: auto; grid-column-start: auto; grid-column-end: span 1; height: 100%;
+  }
+  
+  }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- [수정] 뒷면 레이아웃 조정 (버튼 공간 확보) --- */
+/* --- [수정] 뒷면 레이아웃 (겹침 현상 해결) --- */
+.card-back {
+  color: white;
+  transform: rotateY(180deg);
+  
+  /* [중요] 수직 중앙 정렬(justify-content: center) 제거! */
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  /* justify-content: center; <- 이 줄을 지웠습니다. */
+  
+  /* 위쪽 여백을 주어 글자가 너무 위에 붙지 않게 하고,
+     아래쪽 여백(60px)을 넉넉히 주어 버튼 자리를 확실히 비워둡니다. */
+  padding: 20px 15px 60px 15px;
+  
+  text-align: center;
+  /* 글씨 크기는 유지 (더 줄이면 안 보일 수 있음) */
+  font-size: 0.85rem;
+  line-height: 1.4;
+  word-break: keep-all;
+  
+  /* [중요] 글이 길면 버튼 위쪽 영역에서 스크롤이 생기도록 설정 */
+  overflow-y: auto;
+  
+  border: none;
+  position: relative;
+
+  /* 스크롤바 숨기기 (선택사항 - 깔끔함을 위해) */
+  scrollbar-width: none; /* Firefox */
+}
+/* Chrome, Safari, Edge 스크롤바 숨기기 */
+.card-back::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- [추가] 인증하기 버튼 스타일 --- */
+.verify-btn {
+  position: absolute;
+  bottom: 10px; /* 하단에서 10px 띄움 */
+  left: 50%;
+  transform: translateX(-50%); /* 정확히 가로 중앙 정렬 */
+  
+  width: 80%;       /* 긴 직사각형 */
+  height: 30px;
+  
+  /* 색상: 배경색과 동일하지만 약간 어둡게 처리하여 티가 나게 함 */
+  background-color: rgba(0, 0, 0, 0.2); 
+  border: 1px solid rgba(255, 255, 255, 0.7); /* 흰색 얇은 테두리 */
   color: white;
+  
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  /* 폰트 상속 */
+  font-family: inherit;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* 버튼 호버 효과 */
+.verify-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3); /* 호버 시 밝아짐 */
+  font-weight: bold;
 }

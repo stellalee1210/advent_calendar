@@ -1,0 +1,225 @@
+/* MissionUpload.css */
+
+/* 전체 레이아웃 */
+.mission-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+/* 헤더 */
+.mission-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.mission-header h1 {
+  color: #7b1113; /* 버건디 */
+  margin-top: 10px;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #556b2f; /* 카키 */
+  font-weight: bold;
+}
+
+/* 입력 폼 섹션 */
+.input-section {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  margin-bottom: 40px;
+}
+
+.mission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* 이미지 업로드 박스 */
+.image-upload-box {
+  width: 100%;
+  height: 200px;
+  background-color: #f4f4f4;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.image-upload-box:hover {
+  background-color: #eaeaea;
+  border-color: #7b1113;
+}
+
+.upload-label {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* 텍스트 입력 */
+.text-input {
+  width: 100%;
+  height: 80px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: #556b2f;
+}
+
+/* 버튼들 */
+.submit-btn {
+  background-color: #7b1113;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background-color: #ddd;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* --- 엽서 갤러리 --- */
+.gallery-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #888;
+  margin-top: 20px;
+}
+
+/* 엽서 디자인 (기존과 동일) */
+.postcard {
+  background-color: white;
+  padding: 15px 15px 40px 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: relative;
+  transform: rotate(-1deg);
+  transition: transform 0.3s;
+}
+
+.postcard:hover {
+  transform: rotate(0deg) scale(1.02);
+  z-index: 10;
+}
+
+.tape {
+  width: 100px;
+  height: 30px;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-left: 1px dashed rgba(0,0,0,0.1);
+  border-right: 1px dashed rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  z-index: 5;
+  background-image: linear-gradient(45deg, #7b1113 25%, transparent 25%, transparent 50%, #7b1113 50%, #7b1113 75%, transparent 75%, transparent);
+  background-size: 20px 20px;
+  opacity: 0.3;
+}
+
+.postcard-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.postcard-img-wrapper {
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+}
+
+.postcard-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.postcard-text {
+  text-align: center;
+  color: #444;
+}
+
+.postcard-text p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 10px 0;
+  word-break: keep-all;
+}
+
+.postcard-date {
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.postcard-actions {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
+}
+
+.postcard-actions button {
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  color: #888;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.postcard-actions button:hover {
+  color: #7b1113;
+}
