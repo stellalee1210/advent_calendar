@@ -1,13 +1,31 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* 전역 변수 설정: 모든 컴포넌트에서 var(--이름)으로 사용 가능 */
+:root {
+  --bg-color: #fcfbf9;      /* 부드러운 흰색 (눈) */
+  --nav-bg: #ffffff;        /* 네비게이션 배경 */
+  --text-color: #333333;
+  --burgundy: #7b1113;      /* 메인 포인트 컬러 */
+  --khaki: #556b2f;         /* 서브 포인트 컬러 */
+  --gold: #d4af37;          /* 별 색상 */
+  --trunk: #4a3b32;         /* 나무 밑동 */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* 전체 페이지 공통 설정 */
+body {
+  margin: 0;
+  background-color: var(--bg-color); /* 여기서 한 번만 지정하면 모든 페이지 적용 */
+  font-family: 'Helvetica Neue', sans-serif;
+  color: var(--text-color);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 모든 태그에 box-sizing 적용 (레이아웃 깨짐 방지) */
+* {
+  box-sizing: border-box;
+}
+
+/* 링크 스타일 초기화 (선택사항) */
+a {
+  text-decoration: none;
+  color: inherit;
 }
