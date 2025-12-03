@@ -1,29 +1,26 @@
-/* LandingPage.css */
-
+/* --- 기존 배경 및 레이아웃 설정 유지 --- */
 .landing-container {
   position: relative;
   width: 100%;
-  height: 100vh; /* 전체 화면 */
-  overflow: hidden; /* 배경 장식이 넘치지 않게 */
+  height: 100vh;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: var(--bg-color);
 }
 
-/* --- 1. 배경 장식 (떠다니는 박스 효과) --- */
 .background-decor {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 0; /* 컨텐츠 뒤로 */
-  pointer-events: none; /* 클릭 방지 */
-  
+  z-index: 0;
+  pointer-events: none;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  opacity: 0.3; /* 은은하게 */
+  opacity: 0.3;
 }
 
 .decor-box {
@@ -38,15 +35,12 @@
   font-weight: bold;
   font-size: 1.2rem;
   margin: auto;
-  
-  /* 둥둥 떠다니는 애니메이션 */
   animation: float 3s ease-in-out infinite alternate;
 }
 
-/* 짝수 번째 박스는 색상 변경 */
 .decor-box:nth-child(even) {
   background-color: var(--burgundy);
-  animation-duration: 4s; /* 속도 다르게 */
+  animation-duration: 4s;
 }
 
 @keyframes float {
@@ -54,74 +48,133 @@
   100% { transform: translateY(-20px) scale(1.1); opacity: 1; }
 }
 
-/* --- 2. 메인 컨텐츠 영역 --- */
+/* --- 메인 컨텐츠 영역 --- */
 .content-wrapper {
-  z-index: 10; /* 배경보다 위에 */
+  z-index: 10;
   text-align: center;
-  background: rgba(255, 255, 255, 0.8); /* 글자가 잘 보이게 반투명 배경 */
-  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.85); /* 배경을 조금 더 불투명하게 */
+  padding: 50px 30px;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(5px); /* 흐림 효과 */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); /* 그림자 강화 */
+  backdrop-filter: blur(10px);
   
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 25px;
   border: 2px solid var(--burgundy);
+  width: 90%;
+  max-width: 400px; /* 너무 넓어지지 않게 제한 */
 }
 
 .sub-title {
   color: var(--khaki);
   font-weight: bold;
-  font-size: 1rem;
+  font-size: 0.9rem;
   margin: 0;
   letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .main-title {
   color: var(--burgundy);
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   margin: 10px 0;
-  font-family: 'Georgia', serif; /* 좀 더 우아한 폰트 */
+  font-family: 'Georgia', serif;
 }
 
 .description {
-  color: var(--text-color);
+  color: #555;
   line-height: 1.6;
   font-size: 0.95rem;
   margin: 0;
 }
 
-/* --- 3. 카카오 로그인 버튼 스타일 --- */
-.kakao-login-btn {
-  background-color: #FEE500; /* 카카오 공식 컬러 */
-  color: #000000;            /* 텍스트 컬러 */
-  
+/* --- [수정] 로그인 폼 스타일 --- */
+.login-form {
   width: 100%;
-  max-width: 300px;
-  height: 50px;
-  
-  border: none;
-  border-radius: 6px; /* 카카오 버튼은 둥근 모서리가 적음 */
-  
-  font-size: 1rem;
-  font-weight: 600; /* 굵은 글씨 */
-  
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  
-  cursor: pointer;
-  transition: opacity 0.2s;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
 }
 
-.kakao-login-btn:hover {
-  opacity: 0.9; /* 호버 시 약간 투명하게 */
-}
-
-.kakao-icon {
+/* 6자리 코드 입력창 */
+.passcode-input {
+  width: 100%;
+  height: 50px;
+  text-align: center;
   font-size: 1.2rem;
-  margin-top: 2px; /* 아이콘 위치 미세 조정 */
+  letter-spacing: 5px; /* 숫자 사이 간격 넓게 */
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: all 0.3s;
+  color: var(--text-color);
+  font-family: inherit;
+}
+
+.passcode-input:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 3px rgba(123, 17, 19, 0.1);
+}
+
+.passcode-input::placeholder {
+  letter-spacing: 0; /* 플레이스홀더는 간격 정상 */
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* 입장하기 버튼 */
+.enter-btn {
+  width: 100%;
+  height: 50px;
+  background-color: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.enter-btn:hover:not(:disabled) {
+  background-color: #5a0b0d; /* 더 어두운 버건디 */
+  transform: translateY(-2px);
+}
+
+.enter-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* --- [추가] 하단 회원가입 버튼 --- */
+.footer-section {
+  margin-top: 10px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  padding-top: 20px;
+  width: 100%;
+}
+
+.signup-link-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.signup-link-btn strong {
+  color: var(--burgundy);
+  text-decoration: underline;
+  margin-left: 5px;
+}
+
+.signup-link-btn:hover {
+  color: var(--khaki);
 }
