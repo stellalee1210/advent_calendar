@@ -40,8 +40,7 @@ export const LandingPage = () => {
 
   const handleSignup = () => {
     // 회원가입 페이지로 이동 (라우터 설정 필요)
-    alert("회원가입 페이지는 준비 중입니다! 🎄");
-    // navigate('/signup');
+    navigate("/signup");
   };
 
   return (

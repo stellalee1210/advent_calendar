@@ -1,0 +1,160 @@
+/* 기본 배경 설정 (랜딩 페이지와 공유되는 변수 사용) */
+.signup-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+  padding: 20px;
+}
+
+/* 배경 장식 (랜딩 페이지와 동일) */
+.background-decor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  opacity: 0.3;
+}
+
+.decor-box {
+  width: 60px;
+  height: 60px;
+  background-color: var(--khaki);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: auto;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.decor-box:nth-child(even) {
+  background-color: var(--burgundy);
+  animation-duration: 4s;
+}
+
+/* 컨텐츠 래퍼 */
+.signup-wrapper {
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 450px;
+  border: 2px solid var(--burgundy);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 헤더 */
+.signup-header {
+  text-align: center;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.signup-title {
+  color: var(--burgundy);
+  font-family: 'Georgia', serif;
+  margin: 10px 0 5px 0;
+  font-size: 1.8rem;
+}
+
+.signup-desc {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* 폼 스타일 */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.form-group input {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 3px rgba(123, 17, 19, 0.1);
+}
+
+.code-input {
+  letter-spacing: 2px;
+}
+
+.code-input.error {
+  border-color: #ff4444;
+  background-color: #fff8f8;
+}
+
+.error-msg {
+  color: #ff4444;
+  font-size: 0.8rem;
+  margin-top: -5px;
+}
+
+/* 가입 완료 버튼 */
+.submit-signup-btn {
+  margin-top: 10px;
+  padding: 15px;
+  background-color: var(--khaki);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.submit-signup-btn:hover {
+  background-color: #465a25;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(85, 107, 47, 0.3);
+}
